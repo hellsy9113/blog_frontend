@@ -1,120 +1,81 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
-import './App.css'
+import React from 'react'
+
+const posts = [
+  {
+    id: 1,
+    title: 'The Future of AI in Web Development',
+    excerpt: 'How artificial intelligence is reshaping the way we build systems and user experiences.',
+    tag: 'Technology',
+    date: 'Mar 15, 2024'
+  },
+  {
+    id: 2,
+    title: 'Mastering Minimalist Design',
+    excerpt: 'Less is more. Discover the principles of creating space and clarity in your layouts.',
+    tag: 'Design',
+    date: 'Mar 12, 2024'
+  },
+  {
+    id: 3,
+    title: 'Productivity Hacks for Modern Teams',
+    excerpt: 'Streamline your workflow with these essential tools and mindset shifts.',
+    tag: 'Lifestyle',
+    date: 'Mar 10, 2024'
+  }
+]
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
+    <div className="landing-page">
+      <nav className="navbar">
+        <div className="container" style={{ display: 'flex', justifyContent: 'space-between', width: '100%', alignItems: 'center' }}>
+          <a href="/" className="logo">Lumina</a>
+          <div className="nav-links">
+            <a href="#">Articles</a>
+            <a href="#">About</a>
+            <a href="#">Newsletter</a>
+          </div>
         </div>
-        <div>
-          <h1>Get started</h1>
+      </nav>
+
+      <main className="container">
+        <section className="hero">
+          <h1>Modern Ideas. Minimal Design.</h1>
           <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
+            Exploring the intersection of technology, culture, and design. 
+            Join our community of 10,000+ subscribers for weekly insights.
           </p>
-        </div>
-        <button
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+          <button className="btn">Subscribe Now</button>
+        </section>
 
-      <div className="ticks"></div>
+        <section className="latest-posts">
+          <h2 style={{ marginBottom: '2rem', fontSize: '1.5rem', fontWeight: '600' }}>Latest Articles</h2>
+          <div className="posts-grid">
+            {posts.map(post => (
+              <article key={post.id} className="card">
+                <div className="card-img">
+                  {post.tag} Background
+                </div>
+                <div className="card-content">
+                  <span className="card-tag">{post.tag}</span>
+                  <h3>{post.title}</h3>
+                  <p>{post.excerpt}</p>
+                  <div style={{ marginTop: '1.5rem', fontSize: '0.8rem', color: '#64748b' }}>
+                    {post.date}
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      </main>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
+      <footer>
+        <div className="container">
+          <p>&copy; 2024 Lumina Blog. All rights reserved.</p>
         </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+      </footer>
+    </div>
   )
 }
 
